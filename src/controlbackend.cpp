@@ -712,6 +712,28 @@ QString ControlBackend::easyEffectsPreset() const
     return m_easyEffectsPreset;
 }
 
+// Comprueba si el proceso EasyEffects está en ejecución sin lanzarlo.
+// La consulta CLI (-a output) arranca la aplicación con ventana visible
+// si aún no se está ejecutando, lo que rompe el inicio oculto en bandeja.
+static bool easyEffectsProcessRunning()
+{
+    const QStringList entries = QDir(QStringLiteral("/proc")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString &entry : entries) {
+        bool isPid = false;
+        entry.toInt(&isPid);
+        if (!isPid) {
+            continue;
+        }
+        QFile commFile(QStringLiteral("/proc/%1/comm").arg(entry));
+        if (commFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            if (QString::fromUtf8(commFile.readAll()).trimmed() == QLatin1String("easyeffects")) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 void ControlBackend::checkEasyEffectsStatus()
 {
     // Cargar inmediatamente desde archivo para respuesta instantánea sin bloqueo
@@ -723,6 +745,16 @@ void ControlBackend::checkEasyEffectsStatus()
             m_easyEffectsPreset = cachedPreset;
             Q_EMIT easyEffectsPresetChanged(m_easyEffectsPreset);
         }
+    }
+
+    // Si no está en ejecución, no lanzar la consulta CLI: arrancaría la
+    // aplicación con ventana visible. Usar solo el preset cacheado en archivo.
+    if (!easyEffectsProcessRunning()) {
+        if (m_easyEffectsRunning) {
+            m_easyEffectsRunning = false;
+            Q_EMIT easyEffectsRunningChanged(m_easyEffectsRunning);
+        }
+        return;
     }
 
     if (m_easyEffectsQueryRunning) return;

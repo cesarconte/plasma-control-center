@@ -87,6 +87,9 @@ plasma_add_applet(org.cesar.plasmacontrolcenter
         qml/FocusPill.qml
         qml/EnergyCard.qml
         qml/TileEditOverlay.qml
+        qml/ControlCenterGridEngine.qml
+        qml/ControlCenterTrayBridge.qml
+        qml/ControlCenterTileResolver.qml
         qml/ControlCenterView.qml
     RESOURCES
         main.xml

@@ -59,6 +59,6 @@ PlasmaCore.ToolTipArea {
         height: tooltip.iconSize
         source: Plasmoid.configuration.icon || Qt.resolvedUrl("controlcenter-symbolic.svg")
         isMask: true
-        color: Kirigami.Theme.textColor
+        color: CachyPalette.text
     }
 }

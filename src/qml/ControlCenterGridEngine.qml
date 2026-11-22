@@ -235,10 +235,10 @@ Item {
         width: targetRect.width
         height: targetRect.height
         z: 10
-        radius: Math.min(Kirigami.Units.gridUnit * 1.1, height / 2)
+        radius: Math.min(16, height / 2)
         color: Qt.alpha(CachyTheme.accentColor, 0.22)
-        border.width: 2
-        border.color: CachyPalette.accentText
+        border.width: 1.5
+        border.color: CachyTheme.accentColor
 
         Behavior on x { NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic } }
         Behavior on y { NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic } }

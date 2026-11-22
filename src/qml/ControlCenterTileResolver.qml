@@ -194,6 +194,7 @@ Item {
                     anchors.fill: parent
                     iconName: popup.notificationsInhibited ? "notifications-disabled-symbolic" : "notifications-symbolic"
                     active: popup.notificationsInhibited
+                    activeColor: "#AF52DE"
                     toolTipText: popup.notificationsInhibited ? i18n("Concentración: No molestar") : i18n("Concentración: Desactivado")
                     onClicked: popup.toggleDoNotDisturb()
                 }
@@ -203,6 +204,7 @@ Item {
                 FocusPill {
                     anchors.fill: parent
                     active: popup.notificationsInhibited
+                    activeColor: "#AF52DE"
                     statusText: popup.notificationsInhibited ? i18n("No molestar") : i18n("Desactivado")
                     onToggled: popup.toggleDoNotDisturb()
                 }
@@ -221,6 +223,7 @@ Item {
                     anchors.fill: parent
                     iconName: "weather-clear-night-symbolic"
                     active: popup.backend ? popup.backend.nightLightActive : false
+                    activeColor: "#FF9F0A"
                     toolTipText: (popup.backend && popup.backend.nightLightActive)
                         ? i18n("Luz nocturna: Activa")
                         : i18n("Luz nocturna: Inactiva")
@@ -235,6 +238,7 @@ Item {
                     title: i18n("Luz nocturna")
                     statusText: (popup.backend && popup.backend.nightLightActive) ? i18n("Activa") : i18n("Inactiva")
                     active: popup.backend ? popup.backend.nightLightActive : false
+                    activeColor: "#FF9F0A"
                     onToggled: if (popup.backend) popup.backend.toggleNightLight()
                 }
             }
@@ -537,7 +541,9 @@ Item {
                                 Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 2.4)
                                 Layout.preferredHeight: Layout.preferredWidth
                                 radius: Layout.preferredWidth / 2
-                                color: CachyPalette.accentText
+                                color: CachyTheme.accentColor
+                                border.width: 1
+                                border.color: Qt.alpha(CachyTheme.accentColor, 0.8)
 
                                 Behavior on color {
                                     ColorAnimation { duration: CachyTheme.animFast }
@@ -549,7 +555,7 @@ Item {
                                     implicitHeight: implicitWidth
                                     source: extraTileRoot.tileIcon
                                     isMask: true
-                                    color: CachyPalette.text
+                                    color: "#FFFFFF"
                                 }
                             }
 
@@ -557,19 +563,22 @@ Item {
                                 Layout.fillHeight: true
                             }
 
-                            PlasmaComponents3.Label {
+                            Text {
                                 Layout.fillWidth: true
+                                Layout.minimumWidth: 0
                                 text: extraTileRoot.tileTitle
+                                font.pixelSize: 13
                                 font.weight: Font.DemiBold
-                                font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.05
+                                color: CachyPalette.text
                                 elide: Text.ElideRight
                             }
 
-                            PlasmaComponents3.Label {
+                            Text {
                                 Layout.fillWidth: true
+                                Layout.minimumWidth: 0
                                 text: extraTileRoot.tileStatus
-                                font.pointSize: Kirigami.Theme.smallFont.pointSize * 0.95
-                                opacity: 0.75
+                                font.pixelSize: 11
+                                color: CachyPalette.textSecondary
                                 elide: Text.ElideRight
                                 visible: text.length > 0
                             }
@@ -593,6 +602,7 @@ Item {
                         }
 
                         PlasmaComponents3.ToolTip {
+                            delay: 450
                             text: {
                                 const t = extraTileRoot.tileTitle;
                                 const s = extraTileRoot.tileStatus;

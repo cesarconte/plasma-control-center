@@ -71,12 +71,13 @@ AbstractItem {
         index.model.openBackgroundApp(index);
     }
 
-    Menu {
+    CachyMenu {
         id: contextMenu
-        MenuItem {
+        CachyMenuItem {
             text: i18nc("@action:inmenu", "Quit %1", model.name)
-            icon: "application-exit"
-            onClicked: {
+            iconName: "application-exit"
+            destructive: true
+            onTriggered: {
                 const index = baseModelIndex();
                 index.model.stopBackgroundApp(index);
             }

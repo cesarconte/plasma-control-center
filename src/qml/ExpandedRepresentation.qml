@@ -101,12 +101,11 @@ Item {
             Layout.fillWidth: true
             spacing: CachyTheme.spacingSmall
 
-            PlasmaComponents3.ToolButton {
+            CachyToolbarButton {
                 id: backButton
                 visible: systemTrayState.activeApplet !== null
-                icon.name: mirrored ? "go-previous-symbolic-rtl" : "go-previous-symbolic"
-                display: PlasmaComponents3.AbstractButton.IconOnly
-                text: i18nc("@action:button", "Go Back")
+                iconName: (Qt.application.layoutDirection === Qt.RightToLeft) ? "go-previous-symbolic-rtl" : "go-previous-symbolic"
+                tooltipText: i18nc("@action:button", "Go Back")
 
                 KeyNavigation.down: container
 
@@ -132,15 +131,17 @@ Item {
                 elide: Text.ElideRight
             }
 
-            // Selector Segmentado estilo macOS Sequoia (Centro de Control | Bandeja)
+            // Selector Segmentado estilo macOS Golden Gate (Centro de Control | Bandeja)
             Rectangle {
                 id: tabSwitcher
                 visible: !systemTrayState.activeApplet
                 Layout.alignment: Qt.AlignVCenter
-                implicitHeight: Kirigami.Units.gridUnit * 1.8
+                implicitHeight: 30
                 implicitWidth: segmentsRow.implicitWidth + 8
                 radius: implicitHeight / 2
-                color: Qt.alpha(CachyPalette.text, 0.08)
+                color: CachyTheme.withAlpha(CachyPalette.text, 0.08)
+                border.width: 1
+                border.color: CachyPalette.specularBorder
 
                 RowLayout {
                     id: segmentsRow
@@ -150,12 +151,12 @@ Item {
                     // Pestaña 0: Centro de Control
                     Rectangle {
                         id: controlCenterTab
-                        implicitHeight: Kirigami.Units.gridUnit * 1.5
+                        implicitHeight: 24
                         implicitWidth: ccRow.implicitWidth + CachyTheme.spacingMedium * 2
                         radius: implicitHeight / 2
-                        color: popup.currentTab === 0 ? CachyPalette.windowBackground : "transparent"
+                        color: popup.currentTab === 0 ? CachyTheme.accentColor : "transparent"
                         border.width: popup.currentTab === 0 ? 1 : 0
-                        border.color: Qt.alpha(CachyPalette.text, 0.12)
+                        border.color: Qt.alpha(CachyPalette.text, 0.15)
 
                         Behavior on color { ColorAnimation { duration: CachyTheme.animFast } }
 
@@ -171,17 +172,18 @@ Item {
                             spacing: CachyTheme.spacingSmall
 
                             Kirigami.Icon {
-                                implicitWidth: Kirigami.Units.iconSizes.small
-                                implicitHeight: implicitWidth
+                                implicitWidth: 14
+                                implicitHeight: 14
                                 source: Qt.resolvedUrl("controlcenter-symbolic.svg")
                                 isMask: true
-                                color: CachyPalette.text
+                                color: popup.currentTab === 0 ? "#FFFFFF" : CachyPalette.textSecondary
                             }
 
-                            PlasmaComponents3.Label {
+                            Text {
                                 text: i18n("Centro de Control")
+                                font.pixelSize: 12
                                 font.weight: popup.currentTab === 0 ? Font.DemiBold : Font.Normal
-                                opacity: popup.currentTab === 0 ? 1.0 : 0.7
+                                color: popup.currentTab === 0 ? "#FFFFFF" : CachyPalette.textSecondary
                             }
                         }
                     }
@@ -189,12 +191,12 @@ Item {
                     // Pestaña 1: Bandeja del Sistema
                     Rectangle {
                         id: trayTab
-                        implicitHeight: Kirigami.Units.gridUnit * 1.5
+                        implicitHeight: 24
                         implicitWidth: trayRow.implicitWidth + CachyTheme.spacingMedium * 2
                         radius: implicitHeight / 2
-                        color: popup.currentTab === 1 ? CachyPalette.windowBackground : "transparent"
+                        color: popup.currentTab === 1 ? CachyTheme.accentColor : "transparent"
                         border.width: popup.currentTab === 1 ? 1 : 0
-                        border.color: Qt.alpha(CachyPalette.text, 0.12)
+                        border.color: Qt.alpha(CachyPalette.text, 0.15)
 
                         Behavior on color { ColorAnimation { duration: CachyTheme.animFast } }
 
@@ -210,32 +212,35 @@ Item {
                             spacing: CachyTheme.spacingSmall
 
                             Kirigami.Icon {
-                                implicitWidth: Kirigami.Units.iconSizes.small
-                                implicitHeight: implicitWidth
+                                implicitWidth: 14
+                                implicitHeight: 14
                                 source: "view-grid-symbolic"
+                                isMask: true
+                                color: popup.currentTab === 1 ? "#FFFFFF" : CachyPalette.textSecondary
                             }
 
-                            PlasmaComponents3.Label {
+                            Text {
                                 text: i18n("Bandeja")
+                                font.pixelSize: 12
                                 font.weight: popup.currentTab === 1 ? Font.DemiBold : Font.Normal
-                                opacity: popup.currentTab === 1 ? 1.0 : 0.7
+                                color: popup.currentTab === 1 ? "#FFFFFF" : CachyPalette.textSecondary
                             }
 
                             // Contador de elementos en la bandeja
                             Rectangle {
                                 visible: root.hiddenModel && root.hiddenModel.count > 0
                                 implicitWidth: Math.max(height, badgeText.implicitWidth + 8)
-                                implicitHeight: Kirigami.Units.iconSizes.small
+                                implicitHeight: 16
                                 radius: height / 2
-                                color: popup.currentTab === 1 ? CachyPalette.accentText : Qt.alpha(CachyPalette.text, 0.15)
+                                color: popup.currentTab === 1 ? Qt.rgba(1, 1, 1, 0.25) : CachyTheme.accentColor
 
-                                PlasmaComponents3.Label {
+                                Text {
                                     id: badgeText
                                     anchors.centerIn: parent
                                     text: root.hiddenModel ? root.hiddenModel.count : "0"
-                                    font.pixelSize: Math.max(9, Math.round(Kirigami.Units.gridUnit * 0.6))
+                                    font.pixelSize: 10
                                     font.bold: true
-                                    color: CachyPalette.text
+                                    color: "#FFFFFF"
                                 }
                             }
                         }
@@ -361,25 +366,20 @@ Item {
                 }
             }
 
-            PlasmaComponents3.ToolButton {
+            CachyToolbarButton {
                 id: configureButton
-                icon.name: "configure"
+                iconName: "configure"
                 visible: actionsButton.applet && actionsButton.applet.plasmoid.internalAction("configure")
-                display: PlasmaComponents3.AbstractButton.IconOnly
-                text: actionsButton.applet?.plasmoid.internalAction("configure")?.text ?? ""
-                PlasmaComponents3.ToolTip {
-                    text: parent.visible ? parent.text : ""
-                }
+                tooltipText: actionsButton.applet?.plasmoid.internalAction("configure")?.text ?? ""
                 onClicked: actionsButton.applet.plasmoid.internalAction("configure").trigger()
             }
 
             // Botones de edición (visibles en pestaña Centro de Control y Bandeja)
-            PlasmaComponents3.ToolButton {
+            CachyToolbarButton {
                 id: resetLayoutButton
                 visible: root.editMode && !systemTrayState.activeApplet
-                icon.name: "edit-reset"
-                display: PlasmaComponents3.AbstractButton.IconOnly
-                text: i18nc("@action:button Restore the default order and size of the tiles", "Reset Layout")
+                iconName: "edit-reset"
+                tooltipText: i18nc("@action:button Restore the default order and size of the tiles", "Reset Layout")
                 onClicked: {
                     if (popup.currentTab === 0) {
                         Plasmoid.configuration.controlCenterTileOrder = [];
@@ -389,24 +389,22 @@ Item {
                         Plasmoid.configuration.tileSizes = [];
                     }
                 }
-                PlasmaComponents3.ToolTip {
-                    text: resetLayoutButton.text
-                }
             }
 
-            PlasmaComponents3.ToolButton {
+            CachyButton {
                 id: editButton
                 visible: !systemTrayState.activeApplet
-                checkable: true
-                checked: root.editMode
-                onToggled: root.editMode = checked
-                icon.name: checked ? "dialog-ok-apply" : "document-edit"
-                highlighted: checked
-                display: PlasmaComponents3.AbstractButton.IconOnly
-                text: checked ? i18nc("@action:button Leave the mode in which tiles can be moved and resized", "Done")
-                              : i18nc("@action:button Enter the mode in which tiles can be moved and resized", "Edit Controls")
+                pillStyle: true
+                text: root.editMode
+                    ? i18nc("@action:button Leave the mode in which tiles can be moved and resized", "Listo")
+                    : i18nc("@action:button Enter the mode in which tiles can be moved and resized", "Editar controles")
+                iconName: root.editMode ? "check" : "document-edit"
+                accent: root.editMode
+                Layout.preferredHeight: 26
+                onClicked: root.editMode = !root.editMode
                 PlasmaComponents3.ToolTip {
-                    text: i18nc("@info:tooltip", "Move and resize the controls")
+                    text: i18nc("@info:tooltip", "Mover y redimensionar los controles")
+                    delay: 450
                 }
             }
         }

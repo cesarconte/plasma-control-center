@@ -15,10 +15,10 @@ Item {
 
     clip: true
 
-
     property string iconName: ""
     property string toolTipText: ""
     property bool active: false
+    property color activeColor: CachyTheme.accentColor
     property real diameter: Math.round(Kirigami.Units.gridUnit * 2.8)
 
     signal clicked()
@@ -35,18 +35,18 @@ Item {
         radius: width / 2
         color: {
             if (mouseArea.pressed) {
-                return root.active ? Qt.darker(CachyTheme.accentColor, 1.25) : Qt.darker(CachyPalette.cardBackground, 1.25);
+                return root.active ? Qt.darker(root.activeColor, 1.25) : Qt.darker(CachyPalette.cardBackground, 1.25);
             }
             if (mouseArea.containsMouse) {
-                return root.active ? Qt.lighter(CachyTheme.accentColor, 1.15) : Qt.lighter(CachyPalette.cardBackground, 1.15);
+                return root.active ? Qt.lighter(root.activeColor, 1.15) : Qt.lighter(CachyPalette.cardBackground, 1.15);
             }
-            return root.active ? CachyTheme.accentColor : CachyPalette.cardBackground;
+            return root.active ? root.activeColor : CachyPalette.cardBackground;
         }
 
         border.width: 1
         border.color: mouseArea.containsMouse
-            ? Qt.alpha(CachyTheme.accentColor, 0.7)
-            : Qt.alpha(CachyPalette.text, 0.10)
+            ? Qt.alpha(CachyTheme.accentColor, 0.70)
+            : CachyPalette.specularBorder
 
         Behavior on color {
             ColorAnimation { duration: CachyTheme.animFast }
@@ -58,7 +58,7 @@ Item {
             implicitHeight: implicitWidth
             source: root.iconName
             isMask: true
-            color: CachyPalette.text
+            color: root.active ? "#FFFFFF" : CachyPalette.text
         }
     }
 
@@ -79,6 +79,7 @@ Item {
 
     PlasmaComponents3.ToolTip {
         text: root.toolTipText
+        delay: 450
         visible: mouseArea.containsMouse && root.toolTipText.length > 0
     }
 }

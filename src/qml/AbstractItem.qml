@@ -78,12 +78,12 @@ PlasmaCore.ToolTipArea {
         id: card
         anchors.fill: abstractItem
         visible: abstractItem.inHiddenLayout && !systemTrayState.activeApplet
-        radius: Math.min(Kirigami.Units.gridUnit * 1.1, height / 2)
+        radius: Math.min(16, height / 2)
         color: Qt.alpha(CachyPalette.text, mouseArea.containsMouse || abstractItem.isCurrent ? 0.17 : 0.09)
-        border.width: abstractItem.isCurrent || abstractItem.editing ? 2 : 1
+        border.width: 1
         border.color: abstractItem.isCurrent || abstractItem.editing
-            ? Qt.alpha(CachyTheme.accentColor, abstractItem.editing ? 0.55 : 1)
-            : Qt.alpha(CachyPalette.text, 0.07)
+            ? Qt.alpha(CachyTheme.accentColor, abstractItem.editing ? 0.70 : 1)
+            : CachyPalette.specularBorder
 
         Behavior on color {
             ColorAnimation { duration: CachyTheme.animFast }
@@ -330,7 +330,7 @@ PlasmaCore.ToolTipArea {
         onCanceled: root.hiddenLayout.endDrag()
     }
 
-    PlasmaComponents3.ToolButton {
+    CachyToolbarButton {
         id: resizeButton
 
         z: 6
@@ -340,23 +340,17 @@ PlasmaCore.ToolTipArea {
             right: abstractItem.right
             margins: 4
         }
-        width: Kirigami.Units.iconSizes.small
-        height: width
-        padding: 0
-        icon.name: "transform-scale"
-        display: PlasmaComponents3.AbstractButton.IconOnly
-        text: i18nc("@action:button Change the size of this tile", "Resize")
+        width: 22
+        height: 22
+        iconName: "transform-scale"
+        tooltipText: i18nc("@action:button Change the size of this tile", "Resize")
         onClicked: sizeMenu.popup(resizeButton, 0, resizeButton.height)
-
-        PlasmaComponents3.ToolTip {
-            text: resizeButton.text
-        }
     }
 
-    QQC2.Menu {
+    CachyMenu {
         id: sizeMenu
 
-        component SizeItem: QQC2.MenuItem {
+        component SizeItem: CachyMenuItem {
             required property string sizeName
             checkable: true
             autoExclusive: true
@@ -369,16 +363,16 @@ PlasmaCore.ToolTipArea {
         SizeItem { sizeName: "large"; text: i18nc("@item:inmenu Tile size, two by two cells", "Large") }
         SizeItem { sizeName: "wide"; text: i18nc("@item:inmenu Tile size, full width", "Wide") }
 
-        QQC2.MenuSeparator {}
+        CachyMenuSeparator {}
 
-        QQC2.MenuItem {
-            icon.name: "go-previous"
+        CachyMenuItem {
+            iconName: "go-previous"
             text: i18nc("@item:inmenu Move tile one position earlier", "Move Earlier")
             enabled: (root.hiddenLayout?.board?.order?.indexOf(abstractItem.index) ?? -1) > 0
             onTriggered: root.hiddenLayout?.moveTileByOffset(abstractItem.index, -1)
         }
-        QQC2.MenuItem {
-            icon.name: "go-next"
+        CachyMenuItem {
+            iconName: "go-next"
             text: i18nc("@item:inmenu Move tile one position later", "Move Later")
             enabled: {
                 const order = root.hiddenLayout?.board?.order;
@@ -388,14 +382,14 @@ PlasmaCore.ToolTipArea {
             }
             onTriggered: root.hiddenLayout?.moveTileByOffset(abstractItem.index, 1)
         }
-        QQC2.MenuItem {
-            icon.name: "go-top"
+        CachyMenuItem {
+            iconName: "go-top"
             text: i18nc("@item:inmenu Move tile to the first position", "Move to Start")
             enabled: (root.hiddenLayout?.board?.order?.indexOf(abstractItem.index) ?? -1) > 0
             onTriggered: root.hiddenLayout?.moveTileToIndex(abstractItem.index, 0)
         }
-        QQC2.MenuItem {
-            icon.name: "go-bottom"
+        CachyMenuItem {
+            iconName: "go-bottom"
             text: i18nc("@item:inmenu Move tile to the last position", "Move to End")
             enabled: {
                 const order = root.hiddenLayout?.board?.order;

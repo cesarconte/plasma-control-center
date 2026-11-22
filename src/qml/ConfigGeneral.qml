@@ -284,7 +284,7 @@ KCMUtils.ScrollViewKCM {
 
             readonly property int maxComboboxWidth: Math.max(sizeChooser.implicitWidth, spacingChooser.implicitWidth, layoutChooser.implicitWidth)
 
-            QQC2.ComboBox {
+            CachyComboBox {
                 id: sizeChooser
 
                 readonly property string scaleString: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
@@ -312,7 +312,7 @@ KCMUtils.ScrollViewKCM {
                 }
             }
 
-            QQC2.ComboBox {
+            CachyComboBox {
                 id: spacingChooser
 
                 Kirigami.FormData.label: i18nc("@label:listbox The spacing between system tray icons in the Panel", "Spacing:")
@@ -344,7 +344,7 @@ KCMUtils.ScrollViewKCM {
                 }
             }
 
-            QQC2.ComboBox {
+            CachyComboBox {
                 id: layoutChooser
 
                 Kirigami.FormData.label: i18nc("@label:listbox Which direction system tray icons in the Panel emerge from the expander arrow", "Direction:")
@@ -511,7 +511,7 @@ KCMUtils.ScrollViewKCM {
                     }
                 }
 
-                QQC2.ComboBox {
+                CachyComboBox {
                     id: visibilityComboBox
 
                     readonly property string currentVisibility: iconsPage.changedVisibility.has(listItem.itemId) ? iconsPage.changedVisibility.get(listItem.itemId).replace("-sni", "") : originalVisibility
@@ -543,8 +543,6 @@ KCMUtils.ScrollViewKCM {
                         }
                     }
 
-                    implicitContentWidthPolicy: QQC2.ComboBox.WidestText
-
                     enabled: !iconsPage.cfg_showAllItems && listItem.itemId
                     textRole: "text"
                     valueRole: "value"
@@ -573,10 +571,8 @@ KCMUtils.ScrollViewKCM {
                     }
                 }
 
-                QQC2.ComboBox {
+                CachyComboBox {
                     id: tileSizeComboBox
-
-                    implicitContentWidthPolicy: QQC2.ComboBox.WidestText
 
                     enabled: listItem.itemId && visibilityComboBox.currentValue !== "disabled"
                     textRole: "text"

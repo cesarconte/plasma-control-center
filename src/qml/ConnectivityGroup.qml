@@ -49,7 +49,7 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             height: 1
-            color: Qt.alpha(CachyPalette.text, 0.08)
+            color: CachyPalette.dividerColor
         }
 
         // Bluetooth
@@ -72,7 +72,7 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             height: 1
-            color: Qt.alpha(CachyPalette.text, 0.08)
+            color: CachyPalette.dividerColor
         }
 
         // KDE Connect

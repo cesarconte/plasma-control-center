@@ -16,7 +16,7 @@ Rectangle {
     property bool pressed: false
     property bool interactive: false
 
-    radius: Math.min(Kirigami.Units.gridUnit * 1.1, height / 2)
+    radius: Math.min(16, height / 2)
     color: {
         const base = CachyPalette.cardBackground;
         if (pressed) {
@@ -28,15 +28,12 @@ Rectangle {
         return base;
     }
 
-    border.width: (hovered && interactive) ? 2 : 1
+    border.width: 1
     border.color: (hovered && interactive)
-        ? Qt.alpha(CachyTheme.accentColor, 0.9)
-        : Qt.alpha(CachyPalette.text, 0.10)
+        ? Qt.alpha(CachyTheme.accentColor, 0.75)
+        : CachyPalette.specularBorder
 
     Behavior on color {
         ColorAnimation { duration: CachyTheme.animFast }
-    }
-    Behavior on border.width {
-        NumberAnimation { duration: CachyTheme.animFast }
     }
 }

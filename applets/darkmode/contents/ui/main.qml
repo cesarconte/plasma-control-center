@@ -8,6 +8,7 @@ import QtQuick
 import org.kde.config as KConfig
 import org.kde.kcmutils
 import org.kde.kirigami as Kirigami
+import CachyOS.UI
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.plasmoid
@@ -165,6 +166,8 @@ PlasmoidItem {
             anchors.fill: parent
             source: Plasmoid.icon
             active: compactRoot.containsMouse
+            isMask: true
+            color: CachyPalette.text
         }
     }
 }

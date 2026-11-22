@@ -9,7 +9,6 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import CachyOS.UI
-import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.plasmoid
 
 Item {
@@ -26,80 +25,88 @@ Item {
     readonly property real curB: root.backend ? root.backend.brightness : 100
     readonly property real brightnessRatio: curB / maxB
 
+    implicitWidth: Kirigami.Units.gridUnit * 12
+    implicitHeight: Math.round(Kirigami.Units.gridUnit * 4.4)
+
     CardBackground {
         id: bg
         anchors.fill: parent
         interactive: true
-        hovered: mouseArea.containsMouse
-        pressed: mouseArea.pressed
+        hovered: tileMouse.containsMouse || slider.hovered
+        pressed: tileMouse.pressed
     }
 
     MouseArea {
-        id: mouseArea
+        id: tileMouse
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        acceptedButtons: Qt.LeftButton
-        onClicked: {
-            root.clicked();
-            root.detailsClicked();
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => {
+            if (mouse.button === Qt.RightButton) {
+                if (root.backend) root.backend.openDisplaySettings();
+            } else {
+                root.clicked();
+                root.detailsClicked();
+            }
         }
     }
 
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: CachyTheme.marginCard
-        spacing: 2
+        spacing: CachyTheme.spacingSmall
 
-        // Línea 1: Título "Brillo"
-        PlasmaComponents3.Label {
-            Layout.fillWidth: true
-            text: i18n("Brillo")
-            font.weight: Font.DemiBold
-            font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.95
-            elide: Text.ElideRight
-        }
-
-        // Línea 2: Icono de brillo + Scroll (Slider) + Porcentaje
+        // Header row: Título "Pantalla" + Porcentaje + Botón ajustes de pantalla
         RowLayout {
             Layout.fillWidth: true
             spacing: CachyTheme.spacingSmall
 
-            PlasmaComponents3.ToolButton {
-                icon.name: {
-                    if (root.brightnessRatio < 0.33) return "brightness-low-symbolic";
-                    return "brightness-high-symbolic";
-                }
-                display: PlasmaComponents3.AbstractButton.IconOnly
-                implicitWidth: Kirigami.Units.iconSizes.medium
-                implicitHeight: implicitWidth
-                onClicked: if (root.backend) root.backend.toggleNightLight()
-                PlasmaComponents3.ToolTip {
-                    text: (root.backend && root.backend.nightLightActive) ? i18n("Desactivar luz nocturna") : i18n("Activar luz nocturna")
-                }
-            }
-
-            CachySlider {
-                id: brightnessSlider
+            Text {
                 Layout.fillWidth: true
-                from: 0.0
-                to: 1.0
-                stepSize: 0.01
-                value: root.brightnessRatio
-
-                onMoved: {
-                    if (root.backend) {
-                        root.backend.brightness = Math.round(value * root.maxB);
-                    }
-                }
+                Layout.minimumWidth: 0
+                text: i18n("Pantalla")
+                font.pixelSize: 13
+                font.weight: Font.DemiBold
+                color: CachyPalette.text
+                elide: Text.ElideRight
             }
 
-            PlasmaComponents3.Label {
-                Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 2.2)
-                horizontalAlignment: Text.AlignRight
+            Text {
                 text: Math.round(root.brightnessRatio * 100) + "%"
-                font: Kirigami.Theme.smallFont
-                opacity: 0.85
+                font.pixelSize: 11
+                color: CachyPalette.textSecondary
+            }
+
+            CachyToolbarButton {
+                id: displayBtn
+                iconName: "preferences-desktop-display-randr"
+                tooltipText: i18n("Ajustes de pantalla")
+                Layout.preferredWidth: 22
+                Layout.preferredHeight: 22
+                onClicked: {
+                    root.clicked();
+                    root.detailsClicked();
+                }
+            }
+        }
+
+        // Slider row: Thick Liquid Glass capsule slider (macOS Golden Gate)
+        CachyCapsuleSlider {
+            id: slider
+            Layout.fillWidth: true
+            Layout.preferredHeight: 32
+            from: 0.0
+            to: 1.0
+            stepSize: 0.01
+            value: root.brightnessRatio
+
+            iconName: (root.brightnessRatio < 0.33) ? "brightness-low-symbolic" : "brightness-high-symbolic"
+
+            onMoved: {
+                if (root.backend) {
+                    root.backend.brightness = Math.round(value * root.maxB);
+                }
             }
         }
     }

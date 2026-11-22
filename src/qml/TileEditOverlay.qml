@@ -6,10 +6,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import CachyOS.UI
-import org.kde.plasma.components as PlasmaComponents3
 
 Item {
     id: editOverlay
@@ -29,7 +27,7 @@ Item {
         anchors.fill: editOverlay.isSmall ? undefined : parent
         width: editOverlay.isSmall ? Math.min(parent.width, parent.height) : parent.width
         height: editOverlay.isSmall ? width : parent.height
-        radius: editOverlay.isSmall ? width / 2 : Kirigami.Units.gridUnit * 1.0
+        radius: editOverlay.isSmall ? width / 2 : 16
 
         color: editMouse.containsMouse ? Qt.alpha(CachyTheme.accentColor, 0.16) : "transparent"
         border.width: 1.5
@@ -75,30 +73,25 @@ Item {
         onCanceled: boardLayout.endDrag()
     }
 
-    PlasmaComponents3.ToolButton {
+    CachyToolbarButton {
         id: resizeButton
         z: 60
         anchors {
             top: parent.top
             right: parent.right
-            margins: 2
+            margins: 4
         }
-        implicitWidth: Kirigami.Units.iconSizes.smallMedium
-        implicitHeight: implicitWidth
-        icon.name: "transform-scale"
-        display: PlasmaComponents3.AbstractButton.IconOnly
-        text: i18n("Cambiar tamaño")
+        width: 22
+        height: 22
+        iconName: "transform-scale"
+        tooltipText: i18n("Cambiar tamaño")
         onClicked: sizeMenu.popup(resizeButton, 0, resizeButton.height)
-
-        PlasmaComponents3.ToolTip {
-            text: resizeButton.text
-        }
     }
 
-    QQC2.Menu {
+    CachyMenu {
         id: sizeMenu
 
-        component SizeItem: QQC2.MenuItem {
+        component SizeItem: CachyMenuItem {
             required property string sizeName
             checkable: true
             autoExclusive: true
@@ -114,17 +107,17 @@ Item {
         SizeItem { sizeName: "large"; text: i18n("Grande (2x2 celdas)") }
         SizeItem { sizeName: "wide"; text: i18n("Ancho (4 celdas)") }
 
-        QQC2.MenuSeparator {}
+        CachyMenuSeparator {}
 
-        QQC2.MenuItem {
-            icon.name: "go-previous"
+        CachyMenuItem {
+            iconName: "go-previous"
             text: i18n("Mover antes")
             enabled: (boardLayout.board.order.indexOf(editOverlay.itemId)) > 0
             onTriggered: boardLayout.moveTileByOffset(editOverlay.itemId, -1)
         }
 
-        QQC2.MenuItem {
-            icon.name: "go-next"
+        CachyMenuItem {
+            iconName: "go-next"
             text: i18n("Mover después")
             enabled: {
                 const order = boardLayout.board.order;
@@ -134,8 +127,8 @@ Item {
             onTriggered: boardLayout.moveTileByOffset(editOverlay.itemId, 1)
         }
 
-        QQC2.MenuItem {
-            icon.name: "go-top"
+        CachyMenuItem {
+            iconName: "go-top"
             text: i18n("Mover al principio")
             enabled: (boardLayout.board.order.indexOf(editOverlay.itemId)) > 0
             onTriggered: boardLayout.moveTileToIndex(editOverlay.itemId, 0)

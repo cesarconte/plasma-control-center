@@ -9,7 +9,6 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import CachyOS.UI
-import org.kde.plasma.components as PlasmaComponents3
 
 Item {
     id: root
@@ -20,6 +19,7 @@ Item {
     property string title: ""
     property string statusText: ""
     property bool active: false
+    property color activeColor: CachyTheme.accentColor
 
     signal toggled()
     signal detailsClicked()
@@ -36,7 +36,9 @@ Item {
             Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 2.0)
             Layout.preferredHeight: Layout.preferredWidth
             radius: Layout.preferredWidth / 2
-            color: root.active ? CachyPalette.accentText : Qt.alpha(CachyPalette.text, 0.10)
+            color: root.active ? root.activeColor : Qt.alpha(CachyPalette.text, 0.12)
+            border.width: 1
+            border.color: root.active ? Qt.alpha(root.activeColor, 0.8) : CachyPalette.specularBorder
 
             Behavior on color {
                 ColorAnimation { duration: CachyTheme.animFast }
@@ -48,7 +50,7 @@ Item {
                 implicitHeight: implicitWidth
                 source: root.iconName
                 isMask: true
-                color: CachyPalette.text
+                color: root.active ? "#FFFFFF" : CachyPalette.text
             }
 
             MouseArea {
@@ -70,18 +72,22 @@ Item {
                 anchors.leftMargin: CachyTheme.spacingSmall
                 spacing: 1
 
-                PlasmaComponents3.Label {
+                Text {
                     Layout.fillWidth: true
+                    Layout.minimumWidth: 0
                     text: root.title
+                    font.pixelSize: 13
                     font.weight: Font.DemiBold
+                    color: CachyPalette.text
                     elide: Text.ElideRight
                 }
 
-                PlasmaComponents3.Label {
+                Text {
                     Layout.fillWidth: true
+                    Layout.minimumWidth: 0
                     text: root.statusText
-                    font: Kirigami.Theme.smallFont
-                    opacity: 0.75
+                    font.pixelSize: 11
+                    color: CachyPalette.textSecondary
                     elide: Text.ElideRight
                 }
             }

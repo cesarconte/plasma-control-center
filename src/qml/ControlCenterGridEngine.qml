@@ -6,7 +6,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.plasmoid
 
 Item {
@@ -17,8 +17,8 @@ Item {
     property int modelTick: 0
 
     readonly property int columns: 4
-    readonly property int margin: CachyTheme.spacingLarge
-    readonly property int gap: CachyTheme.spacingLarge
+    readonly property int margin: PccTheme.spacingLarge
+    readonly property int gap: PccTheme.spacingLarge
     readonly property real cell: Math.max(1, (width - gap * (columns - 1)) / columns)
     readonly property real rowHeight: Math.round(Math.max(cell * 0.72, Kirigami.Units.gridUnit * 3.5))
 
@@ -236,13 +236,13 @@ Item {
         height: targetRect.height
         z: 10
         radius: Math.min(16, height / 2)
-        color: Qt.alpha(CachyTheme.accentColor, 0.22)
+        color: Qt.alpha(PccTheme.accentColor, 0.22)
         border.width: 1.5
-        border.color: CachyTheme.accentColor
+        border.color: PccTheme.accentColor
 
-        Behavior on x { NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic } }
-        Behavior on y { NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic } }
-        Behavior on width { NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic } }
-        Behavior on height { NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic } }
+        Behavior on x { NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic } }
+        Behavior on y { NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic } }
+        Behavior on width { NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic } }
+        Behavior on height { NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic } }
     }
 }

@@ -13,7 +13,6 @@
             "desktop"
         ],
         "Icon": "controlcenter-symbolic",
-        "Id": "org.cesar.plasmacontrolcenter",
         "License": "GPL-2.0+",
         "Name": "Plasma Control Centre",
         "Name[es]": "Centro de control de Plasma",

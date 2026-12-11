@@ -8,7 +8,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.networkmanagement as PlasmaNM
@@ -534,19 +534,19 @@ Item {
 
                         ColumnLayout {
                             anchors.fill: parent
-                            anchors.margins: CachyTheme.marginCard
-                            spacing: CachyTheme.spacingSmall
+                            anchors.margins: PccTheme.marginCard
+                            spacing: PccTheme.spacingSmall
 
                             Rectangle {
                                 Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 2.4)
                                 Layout.preferredHeight: Layout.preferredWidth
                                 radius: Layout.preferredWidth / 2
-                                color: CachyTheme.accentColor
+                                color: PccTheme.accentColor
                                 border.width: 1
-                                border.color: Qt.alpha(CachyTheme.accentColor, 0.8)
+                                border.color: Qt.alpha(PccTheme.accentColor, 0.8)
 
                                 Behavior on color {
-                                    ColorAnimation { duration: CachyTheme.animFast }
+                                    ColorAnimation { duration: PccTheme.animFast }
                                 }
 
                                 Kirigami.Icon {
@@ -569,7 +569,7 @@ Item {
                                 text: extraTileRoot.tileTitle
                                 font.pixelSize: 13
                                 font.weight: Font.DemiBold
-                                color: CachyPalette.text
+                                color: PccPalette.text
                                 elide: Text.ElideRight
                             }
 
@@ -578,7 +578,7 @@ Item {
                                 Layout.minimumWidth: 0
                                 text: extraTileRoot.tileStatus
                                 font.pixelSize: 11
-                                color: CachyPalette.textSecondary
+                                color: PccPalette.textSecondary
                                 elide: Text.ElideRight
                                 visible: text.length > 0
                             }

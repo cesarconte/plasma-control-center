@@ -1,0 +1,10 @@
+module org.cesar.pccui
+singleton PccTheme 1.0 PccTheme.qml
+singleton PccPalette 1.0 PccPalette.qml
+PccButton 1.0 PccButton.qml
+PccToolbarButton 1.0 PccToolbarButton.qml
+PccComboBox 1.0 PccComboBox.qml
+PccMenu 1.0 PccMenu.qml
+PccMenuItem 1.0 PccMenuItem.qml
+PccMenuSeparator 1.0 PccMenuSeparator.qml
+PccCapsuleSlider 1.0 PccCapsuleSlider.qml

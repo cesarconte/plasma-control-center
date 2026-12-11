@@ -10,7 +10,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.plasma.extras
@@ -71,9 +71,9 @@ AbstractItem {
         index.model.openBackgroundApp(index);
     }
 
-    CachyMenu {
+    PccMenu {
         id: contextMenu
-        CachyMenuItem {
+        PccMenuItem {
             text: i18nc("@action:inmenu", "Quit %1", model.name)
             iconName: "application-exit"
             destructive: true

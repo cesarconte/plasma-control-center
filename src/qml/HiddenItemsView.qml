@@ -10,7 +10,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.plasmoid
 
@@ -75,8 +75,8 @@ PlasmaComponents3.ScrollView {
 
             // Number of grid columns of the board. Tile spans are expressed in these.
             readonly property int columns: 4
-            readonly property int margin: CachyTheme.spacingLarge
-            readonly property int gap: CachyTheme.spacingLarge
+            readonly property int margin: PccTheme.spacingLarge
+            readonly property int gap: PccTheme.spacingLarge
             readonly property real cell: Math.max(1, (width - gap * (columns - 1)) / columns)
             // Tiles are wider than tall, like in macOS: a row is a bit lower than a column is wide
             readonly property real rowHeight: Math.round(Math.max(cell * 0.72, Kirigami.Units.gridUnit * 3.5))
@@ -392,21 +392,21 @@ PlasmaComponents3.ScrollView {
                 height: targetRect.height
                 z: 10
                 radius: Math.min(Kirigami.Units.gridUnit * 1.1, height / 2)
-                color: Qt.alpha(CachyTheme.accentColor, 0.22)
+                color: Qt.alpha(PccTheme.accentColor, 0.22)
                 border.width: 2
-                border.color: CachyTheme.accentColor
+                border.color: PccTheme.accentColor
 
                 Behavior on x {
-                    NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic }
+                    NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic }
                 }
                 Behavior on y {
-                    NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic }
+                    NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic }
                 }
                 Behavior on width {
-                    NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic }
+                    NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic }
                 }
                 Behavior on height {
-                    NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic }
+                    NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic }
                 }
             }
 
@@ -432,20 +432,20 @@ PlasmaComponents3.ScrollView {
 
                     Behavior on x {
                         enabled: !tile.dragged
-                        NumberAnimation { duration: CachyTheme.animNormal; easing.type: Easing.OutCubic }
+                        NumberAnimation { duration: PccTheme.animNormal; easing.type: Easing.OutCubic }
                     }
                     Behavior on y {
                         enabled: !tile.dragged
-                        NumberAnimation { duration: CachyTheme.animNormal; easing.type: Easing.OutCubic }
+                        NumberAnimation { duration: PccTheme.animNormal; easing.type: Easing.OutCubic }
                     }
                     Behavior on width {
-                        NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic }
+                        NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic }
                     }
                     Behavior on height {
-                        NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic }
+                        NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic }
                     }
                     Behavior on scale {
-                        NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic }
+                        NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic }
                     }
                 }
             }

@@ -8,7 +8,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.plasmoid
 import org.kde.plasma.private.volume as PlasmaAudio
 
@@ -55,13 +55,13 @@ Item {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: CachyTheme.marginCard
-        spacing: CachyTheme.spacingSmall
+        anchors.margins: PccTheme.marginCard
+        spacing: PccTheme.spacingSmall
 
         // Header row: Título "Sonido" + Porcentaje + Botón detalles/salida
         RowLayout {
             Layout.fillWidth: true
-            spacing: CachyTheme.spacingSmall
+            spacing: PccTheme.spacingSmall
 
             Text {
                 Layout.fillWidth: true
@@ -69,17 +69,17 @@ Item {
                 text: i18n("Sonido")
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
-                color: CachyPalette.text
+                color: PccPalette.text
                 elide: Text.ElideRight
             }
 
             Text {
                 text: Math.round(root.volumePercent * 100) + "%"
                 font.pixelSize: 11
-                color: CachyPalette.textSecondary
+                color: PccPalette.textSecondary
             }
 
-            CachyToolbarButton {
+            PccToolbarButton {
                 id: outputBtn
                 iconName: "audio-speakers"
                 tooltipText: i18n("Dispositivos de salida de audio")
@@ -93,7 +93,7 @@ Item {
         }
 
         // Slider row: Thick Liquid Glass capsule slider (macOS Golden Gate)
-        CachyCapsuleSlider {
+        PccCapsuleSlider {
             id: slider
             Layout.fillWidth: true
             Layout.preferredHeight: 32

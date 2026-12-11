@@ -8,7 +8,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 
 Item {
     id: root
@@ -19,7 +19,7 @@ Item {
     property string title: ""
     property string statusText: ""
     property bool active: false
-    property color activeColor: CachyTheme.accentColor
+    property color activeColor: PccTheme.accentColor
 
     signal toggled()
     signal detailsClicked()
@@ -29,19 +29,19 @@ Item {
 
     RowLayout {
         anchors.fill: parent
-        spacing: CachyTheme.spacingSmall
+        spacing: PccTheme.spacingSmall
 
         // Icono circular interactivo (botón de conmutación)
         Rectangle {
             Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 2.0)
             Layout.preferredHeight: Layout.preferredWidth
             radius: Layout.preferredWidth / 2
-            color: root.active ? root.activeColor : Qt.alpha(CachyPalette.text, 0.12)
+            color: root.active ? root.activeColor : Qt.alpha(PccPalette.text, 0.12)
             border.width: 1
-            border.color: root.active ? Qt.alpha(root.activeColor, 0.8) : CachyPalette.specularBorder
+            border.color: root.active ? Qt.alpha(root.activeColor, 0.8) : PccPalette.specularBorder
 
             Behavior on color {
-                ColorAnimation { duration: CachyTheme.animFast }
+                ColorAnimation { duration: PccTheme.animFast }
             }
 
             Kirigami.Icon {
@@ -50,7 +50,7 @@ Item {
                 implicitHeight: implicitWidth
                 source: root.iconName
                 isMask: true
-                color: root.active ? "#FFFFFF" : CachyPalette.text
+                color: root.active ? "#FFFFFF" : PccPalette.text
             }
 
             MouseArea {
@@ -69,7 +69,7 @@ Item {
 
             ColumnLayout {
                 anchors.fill: parent
-                anchors.leftMargin: CachyTheme.spacingSmall
+                anchors.leftMargin: PccTheme.spacingSmall
                 spacing: 1
 
                 Text {
@@ -78,7 +78,7 @@ Item {
                     text: root.title
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
-                    color: CachyPalette.text
+                    color: PccPalette.text
                     elide: Text.ElideRight
                 }
 
@@ -87,7 +87,7 @@ Item {
                     Layout.minimumWidth: 0
                     text: root.statusText
                     font.pixelSize: 11
-                    color: CachyPalette.textSecondary
+                    color: PccPalette.textSecondary
                     elide: Text.ElideRight
                 }
             }

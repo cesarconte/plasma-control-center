@@ -13,7 +13,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
@@ -43,7 +43,7 @@ PlasmaCore.ToolTipArea {
     property bool effectivePressed: false
 
     // Keep these in sync with the layout of the tile board in HiddenItemsView.qml
-    readonly property int margins: CachyTheme.spacingSmall
+    readonly property int margins: PccTheme.spacingSmall
     readonly property int maxTextLines: 2
 
     // --- Control Center tile geometry (only used in the popup) ---------------
@@ -53,7 +53,7 @@ PlasmaCore.ToolTipArea {
     readonly property bool editing: inHiddenLayout && root.editMode
     readonly property bool isCurrent: inHiddenLayout && root.hiddenLayout.activeFocus && root.hiddenLayout.currentIndex === index
     readonly property int tilePadding: Kirigami.Units.gridUnit * 0.7
-    readonly property real badgeSize: isLarge ? Kirigami.Units.iconSizes.large : Kirigami.Units.iconSizes.medium + CachyTheme.spacingLarge
+    readonly property real badgeSize: isLarge ? Kirigami.Units.iconSizes.large : Kirigami.Units.iconSizes.medium + PccTheme.spacingLarge
     readonly property real tileIconSize: isSmall ? Kirigami.Units.iconSizes.medium
         : Kirigami.Units.iconSizes.roundedIconSize(badgeSize * 0.58)
 
@@ -70,7 +70,7 @@ PlasmaCore.ToolTipArea {
         targetItem: iconContainer
         running: (abstractItem.status === PlasmaCore.Types.NeedsAttentionStatus
                 || abstractItem.status === PlasmaCore.Types.RequiresAttentionStatus)
-            && CachyTheme.animNormal > 0
+            && PccTheme.animNormal > 0
     }
 
     // Card
@@ -79,14 +79,14 @@ PlasmaCore.ToolTipArea {
         anchors.fill: abstractItem
         visible: abstractItem.inHiddenLayout && !systemTrayState.activeApplet
         radius: Math.min(16, height / 2)
-        color: Qt.alpha(CachyPalette.text, mouseArea.containsMouse || abstractItem.isCurrent ? 0.17 : 0.09)
+        color: Qt.alpha(PccPalette.text, mouseArea.containsMouse || abstractItem.isCurrent ? 0.17 : 0.09)
         border.width: 1
         border.color: abstractItem.isCurrent || abstractItem.editing
-            ? Qt.alpha(CachyTheme.accentColor, abstractItem.editing ? 0.70 : 1)
-            : CachyPalette.specularBorder
+            ? Qt.alpha(PccTheme.accentColor, abstractItem.editing ? 0.70 : 1)
+            : PccPalette.specularBorder
 
         Behavior on color {
-            ColorAnimation { duration: CachyTheme.animFast }
+            ColorAnimation { duration: PccTheme.animFast }
         }
     }
 
@@ -99,11 +99,11 @@ PlasmaCore.ToolTipArea {
         radius: width / 2
         x: abstractItem.tilePadding
         y: abstractItem.isLarge ? abstractItem.tilePadding : (abstractItem.height - height) / 2
-        color: Qt.alpha(mouseArea.containsMouse ? CachyTheme.accentColor : CachyPalette.text,
+        color: Qt.alpha(mouseArea.containsMouse ? PccTheme.accentColor : PccPalette.text,
                         mouseArea.containsMouse ? 0.28 : 0.14)
 
         Behavior on color {
-            ColorAnimation { duration: CachyTheme.animFast }
+            ColorAnimation { duration: PccTheme.animFast }
         }
     }
 
@@ -176,7 +176,7 @@ PlasmaCore.ToolTipArea {
             target: iconContainer
             property: "scale"
             to: 0.9
-            duration: CachyTheme.animFast
+            duration: PccTheme.animFast
             easing.type: Easing.OutQuart
             onFinished: {
                 if (!iconContainer.pressed) {
@@ -190,7 +190,7 @@ PlasmaCore.ToolTipArea {
             target: iconContainer
             property: "scale"
             to: 1
-            duration: CachyTheme.animNormal - shrinkAnimation.duration
+            duration: PccTheme.animNormal - shrinkAnimation.duration
             easing.type: Easing.OutCubic
         }
 
@@ -235,7 +235,7 @@ PlasmaCore.ToolTipArea {
         visible: abstractItem.inHiddenLayout && !abstractItem.isSmall && !systemTrayState.activeApplet
         spacing: 0
 
-        readonly property real textX: abstractItem.tilePadding + abstractItem.badgeSize + CachyTheme.spacingLarge
+        readonly property real textX: abstractItem.tilePadding + abstractItem.badgeSize + PccTheme.spacingLarge
 
         x: abstractItem.isLarge ? abstractItem.tilePadding : textX
         width: abstractItem.isLarge
@@ -276,7 +276,7 @@ PlasmaCore.ToolTipArea {
         opacity: visible ? 1 : 0
         Behavior on opacity {
             NumberAnimation {
-                duration: CachyTheme.animNormal
+                duration: PccTheme.animNormal
                 easing.type: Easing.InOutQuad
             }
         }
@@ -285,7 +285,7 @@ PlasmaCore.ToolTipArea {
     // --- Edit mode: drag to rearrange, button/right click to resize --------------
     SequentialAnimation on rotation {
         id: wiggle
-        running: abstractItem.editing && !systemTrayState.activeApplet && root.hiddenLayout.draggedRow !== abstractItem.index && CachyTheme.animNormal > 0
+        running: abstractItem.editing && !systemTrayState.activeApplet && root.hiddenLayout.draggedRow !== abstractItem.index && PccTheme.animNormal > 0
         loops: Animation.Infinite
         onRunningChanged: if (!running) {
             abstractItem.rotation = 0;
@@ -330,7 +330,7 @@ PlasmaCore.ToolTipArea {
         onCanceled: root.hiddenLayout.endDrag()
     }
 
-    CachyToolbarButton {
+    PccToolbarButton {
         id: resizeButton
 
         z: 6
@@ -347,10 +347,10 @@ PlasmaCore.ToolTipArea {
         onClicked: sizeMenu.popup(resizeButton, 0, resizeButton.height)
     }
 
-    CachyMenu {
+    PccMenu {
         id: sizeMenu
 
-        component SizeItem: CachyMenuItem {
+        component SizeItem: PccMenuItem {
             required property string sizeName
             checkable: true
             autoExclusive: true
@@ -363,15 +363,15 @@ PlasmaCore.ToolTipArea {
         SizeItem { sizeName: "large"; text: i18nc("@item:inmenu Tile size, two by two cells", "Large") }
         SizeItem { sizeName: "wide"; text: i18nc("@item:inmenu Tile size, full width", "Wide") }
 
-        CachyMenuSeparator {}
+        PccMenuSeparator {}
 
-        CachyMenuItem {
+        PccMenuItem {
             iconName: "go-previous"
             text: i18nc("@item:inmenu Move tile one position earlier", "Move Earlier")
             enabled: (root.hiddenLayout?.board?.order?.indexOf(abstractItem.index) ?? -1) > 0
             onTriggered: root.hiddenLayout?.moveTileByOffset(abstractItem.index, -1)
         }
-        CachyMenuItem {
+        PccMenuItem {
             iconName: "go-next"
             text: i18nc("@item:inmenu Move tile one position later", "Move Later")
             enabled: {
@@ -382,13 +382,13 @@ PlasmaCore.ToolTipArea {
             }
             onTriggered: root.hiddenLayout?.moveTileByOffset(abstractItem.index, 1)
         }
-        CachyMenuItem {
+        PccMenuItem {
             iconName: "go-top"
             text: i18nc("@item:inmenu Move tile to the first position", "Move to Start")
             enabled: (root.hiddenLayout?.board?.order?.indexOf(abstractItem.index) ?? -1) > 0
             onTriggered: root.hiddenLayout?.moveTileToIndex(abstractItem.index, 0)
         }
-        CachyMenuItem {
+        PccMenuItem {
             iconName: "go-bottom"
             text: i18nc("@item:inmenu Move tile to the last position", "Move to End")
             enabled: {

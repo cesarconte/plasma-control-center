@@ -7,7 +7,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 
 Rectangle {
     id: root
@@ -18,7 +18,7 @@ Rectangle {
 
     radius: Math.min(16, height / 2)
     color: {
-        const base = CachyPalette.cardBackground;
+        const base = PccPalette.cardBackground;
         if (pressed) {
             return Qt.darker(base, 1.25);
         }
@@ -30,10 +30,10 @@ Rectangle {
 
     border.width: 1
     border.color: (hovered && interactive)
-        ? Qt.alpha(CachyTheme.accentColor, 0.75)
-        : CachyPalette.specularBorder
+        ? Qt.alpha(PccTheme.accentColor, 0.75)
+        : PccPalette.specularBorder
 
     Behavior on color {
-        ColorAnimation { duration: CachyTheme.animFast }
+        ColorAnimation { duration: PccTheme.animFast }
     }
 }

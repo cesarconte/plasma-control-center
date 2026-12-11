@@ -7,7 +7,7 @@
 import QtQuick
 
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.ksvg as KSvg
 import org.kde.plasma.core as PlasmaCore
 
@@ -137,7 +137,7 @@ KSvg.FrameSvgItem {
 
     Behavior on opacity {
         NumberAnimation {
-            duration: CachyTheme.animFast
+            duration: PccTheme.animFast
             easing.type: systemTrayState.expanded ? Easing.OutCubic : Easing.InCubic
         }
     }
@@ -145,7 +145,7 @@ KSvg.FrameSvgItem {
         id: xAnim
         enabled: currentItemHighLight.animationEnabled
         NumberAnimation {
-            duration: CachyTheme.animNormal
+            duration: PccTheme.animNormal
             easing.type: Easing.InOutCubic
         }
     }
@@ -153,7 +153,7 @@ KSvg.FrameSvgItem {
         id: yAnim
         enabled: currentItemHighLight.animationEnabled
         NumberAnimation {
-            duration: CachyTheme.animNormal
+            duration: PccTheme.animNormal
             easing.type: Easing.InOutCubic
         }
     }
@@ -161,7 +161,7 @@ KSvg.FrameSvgItem {
         id: widthAnim
         enabled: currentItemHighLight.animationEnabled
         NumberAnimation {
-            duration: CachyTheme.animNormal
+            duration: PccTheme.animNormal
             easing.type: Easing.InOutCubic
         }
     }
@@ -169,7 +169,7 @@ KSvg.FrameSvgItem {
         id: heightAnim
         enabled: currentItemHighLight.animationEnabled
         NumberAnimation {
-            duration: CachyTheme.animNormal
+            duration: PccTheme.animNormal
             easing.type: Easing.InOutCubic
         }
     }

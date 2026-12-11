@@ -8,7 +8,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
@@ -242,11 +242,11 @@ PlasmaComponents3.ScrollView {
                     scale: dragged ? 1.05 : 1
                     opacity: dragged ? 0.92 : 1
 
-                    Behavior on x { enabled: !ccTile.dragged; NumberAnimation { duration: CachyTheme.animNormal; easing.type: Easing.OutCubic } }
-                    Behavior on y { enabled: !ccTile.dragged; NumberAnimation { duration: CachyTheme.animNormal; easing.type: Easing.OutCubic } }
-                    Behavior on width { NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic } }
-                    Behavior on height { NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic } }
-                    Behavior on scale { NumberAnimation { duration: CachyTheme.animFast; easing.type: Easing.OutCubic } }
+                    Behavior on x { enabled: !ccTile.dragged; NumberAnimation { duration: PccTheme.animNormal; easing.type: Easing.OutCubic } }
+                    Behavior on y { enabled: !ccTile.dragged; NumberAnimation { duration: PccTheme.animNormal; easing.type: Easing.OutCubic } }
+                    Behavior on width { NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic } }
+                    Behavior on height { NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic } }
+                    Behavior on scale { NumberAnimation { duration: PccTheme.animFast; easing.type: Easing.OutCubic } }
 
                     Loader {
                         id: tileLoader

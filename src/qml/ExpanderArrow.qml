@@ -8,14 +8,14 @@
 import QtQuick
 
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 
 PlasmaCore.ToolTipArea {
     id: tooltip
 
-    readonly property int arrowAnimationDuration: CachyTheme.animFast
+    readonly property int arrowAnimationDuration: PccTheme.animFast
     property bool vertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
     property int iconSize: Kirigami.Units.iconSizes.smallMedium
     implicitWidth: iconSize
@@ -59,6 +59,6 @@ PlasmaCore.ToolTipArea {
         height: tooltip.iconSize
         source: Plasmoid.configuration.icon || Qt.resolvedUrl("controlcenter-symbolic.svg")
         isMask: true
-        color: CachyPalette.text
+        color: PccPalette.text
     }
 }

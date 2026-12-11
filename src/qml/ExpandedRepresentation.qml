@@ -11,7 +11,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.extras as PlasmaExtras
@@ -64,7 +64,7 @@ Item {
         }
     }
 
-    implicitWidth: Math.max(Kirigami.Units.gridUnit * 25, trayHeading.implicitWidth + CachyTheme.spacingLarge * 2)
+    implicitWidth: Math.max(Kirigami.Units.gridUnit * 25, trayHeading.implicitWidth + PccTheme.spacingLarge * 2)
     implicitHeight: systemTrayState.activeApplet ? Kirigami.Units.gridUnit * 24 : contentColumn.implicitHeight
 
     Layout.minimumWidth: Kirigami.Units.gridUnit * 23
@@ -82,7 +82,7 @@ Item {
         }
         height: trayHeading.height + bottomPadding + container.headingHeight
         Behavior on height {
-            NumberAnimation { duration: CachyTheme.animFast / 2; easing.type: Easing.InOutQuad }
+            NumberAnimation { duration: PccTheme.animFast / 2; easing.type: Easing.InOutQuad }
         }
     }
 
@@ -93,15 +93,15 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        spacing: CachyTheme.spacingSmall
+        spacing: PccTheme.spacingSmall
 
         // Header content layout
         RowLayout {
             id: trayHeading
             Layout.fillWidth: true
-            spacing: CachyTheme.spacingSmall
+            spacing: PccTheme.spacingSmall
 
-            CachyToolbarButton {
+            PccToolbarButton {
                 id: backButton
                 visible: systemTrayState.activeApplet !== null
                 iconName: (Qt.application.layoutDirection === Qt.RightToLeft) ? "go-previous-symbolic-rtl" : "go-previous-symbolic"
@@ -122,7 +122,7 @@ Item {
             Kirigami.Heading {
                 visible: systemTrayState.activeApplet !== null
                 Layout.fillWidth: true
-                leftPadding: CachyTheme.spacingSmall
+                leftPadding: PccTheme.spacingSmall
                 level: 2
                 text: systemTrayState.activeApplet ? systemTrayState.activeApplet.plasmoid.title : ""
                 font.weight: Font.Bold
@@ -139,9 +139,9 @@ Item {
                 implicitHeight: 30
                 implicitWidth: segmentsRow.implicitWidth + 8
                 radius: implicitHeight / 2
-                color: CachyTheme.withAlpha(CachyPalette.text, 0.08)
+                color: PccTheme.withAlpha(PccPalette.text, 0.08)
                 border.width: 1
-                border.color: CachyPalette.specularBorder
+                border.color: PccPalette.specularBorder
 
                 RowLayout {
                     id: segmentsRow
@@ -152,13 +152,13 @@ Item {
                     Rectangle {
                         id: controlCenterTab
                         implicitHeight: 24
-                        implicitWidth: ccRow.implicitWidth + CachyTheme.spacingMedium * 2
+                        implicitWidth: ccRow.implicitWidth + PccTheme.spacingMedium * 2
                         radius: implicitHeight / 2
-                        color: popup.currentTab === 0 ? CachyTheme.accentColor : "transparent"
+                        color: popup.currentTab === 0 ? PccTheme.accentColor : "transparent"
                         border.width: popup.currentTab === 0 ? 1 : 0
-                        border.color: Qt.alpha(CachyPalette.text, 0.15)
+                        border.color: Qt.alpha(PccPalette.text, 0.15)
 
-                        Behavior on color { ColorAnimation { duration: CachyTheme.animFast } }
+                        Behavior on color { ColorAnimation { duration: PccTheme.animFast } }
 
                         MouseArea {
                             anchors.fill: parent
@@ -169,21 +169,21 @@ Item {
                         RowLayout {
                             id: ccRow
                             anchors.centerIn: parent
-                            spacing: CachyTheme.spacingSmall
+                            spacing: PccTheme.spacingSmall
 
                             Kirigami.Icon {
                                 implicitWidth: 14
                                 implicitHeight: 14
                                 source: Qt.resolvedUrl("controlcenter-symbolic.svg")
                                 isMask: true
-                                color: popup.currentTab === 0 ? "#FFFFFF" : CachyPalette.textSecondary
+                                color: popup.currentTab === 0 ? "#FFFFFF" : PccPalette.textSecondary
                             }
 
                             Text {
                                 text: i18n("Centro de Control")
                                 font.pixelSize: 12
                                 font.weight: popup.currentTab === 0 ? Font.DemiBold : Font.Normal
-                                color: popup.currentTab === 0 ? "#FFFFFF" : CachyPalette.textSecondary
+                                color: popup.currentTab === 0 ? "#FFFFFF" : PccPalette.textSecondary
                             }
                         }
                     }
@@ -192,13 +192,13 @@ Item {
                     Rectangle {
                         id: trayTab
                         implicitHeight: 24
-                        implicitWidth: trayRow.implicitWidth + CachyTheme.spacingMedium * 2
+                        implicitWidth: trayRow.implicitWidth + PccTheme.spacingMedium * 2
                         radius: implicitHeight / 2
-                        color: popup.currentTab === 1 ? CachyTheme.accentColor : "transparent"
+                        color: popup.currentTab === 1 ? PccTheme.accentColor : "transparent"
                         border.width: popup.currentTab === 1 ? 1 : 0
-                        border.color: Qt.alpha(CachyPalette.text, 0.15)
+                        border.color: Qt.alpha(PccPalette.text, 0.15)
 
-                        Behavior on color { ColorAnimation { duration: CachyTheme.animFast } }
+                        Behavior on color { ColorAnimation { duration: PccTheme.animFast } }
 
                         MouseArea {
                             anchors.fill: parent
@@ -209,21 +209,21 @@ Item {
                         RowLayout {
                             id: trayRow
                             anchors.centerIn: parent
-                            spacing: CachyTheme.spacingSmall
+                            spacing: PccTheme.spacingSmall
 
                             Kirigami.Icon {
                                 implicitWidth: 14
                                 implicitHeight: 14
                                 source: "view-grid-symbolic"
                                 isMask: true
-                                color: popup.currentTab === 1 ? "#FFFFFF" : CachyPalette.textSecondary
+                                color: popup.currentTab === 1 ? "#FFFFFF" : PccPalette.textSecondary
                             }
 
                             Text {
                                 text: i18n("Bandeja")
                                 font.pixelSize: 12
                                 font.weight: popup.currentTab === 1 ? Font.DemiBold : Font.Normal
-                                color: popup.currentTab === 1 ? "#FFFFFF" : CachyPalette.textSecondary
+                                color: popup.currentTab === 1 ? "#FFFFFF" : PccPalette.textSecondary
                             }
 
                             // Contador de elementos en la bandeja
@@ -232,7 +232,7 @@ Item {
                                 implicitWidth: Math.max(height, badgeText.implicitWidth + 8)
                                 implicitHeight: 16
                                 radius: height / 2
-                                color: popup.currentTab === 1 ? Qt.rgba(1, 1, 1, 0.25) : CachyTheme.accentColor
+                                color: popup.currentTab === 1 ? Qt.rgba(1, 1, 1, 0.25) : PccTheme.accentColor
 
                                 Text {
                                     id: badgeText
@@ -366,7 +366,7 @@ Item {
                 }
             }
 
-            CachyToolbarButton {
+            PccToolbarButton {
                 id: configureButton
                 iconName: "configure"
                 visible: actionsButton.applet && actionsButton.applet.plasmoid.internalAction("configure")
@@ -375,7 +375,7 @@ Item {
             }
 
             // Botones de edición (visibles en pestaña Centro de Control y Bandeja)
-            CachyToolbarButton {
+            PccToolbarButton {
                 id: resetLayoutButton
                 visible: root.editMode && !systemTrayState.activeApplet
                 iconName: "edit-reset"
@@ -391,7 +391,7 @@ Item {
                 }
             }
 
-            CachyButton {
+            PccButton {
                 id: editButton
                 visible: !systemTrayState.activeApplet
                 pillStyle: true
@@ -417,7 +417,7 @@ Item {
             Layout.fillWidth: true
             Layout.fillHeight: !systemTrayState.activeApplet && popup.currentTab === 0
             Layout.preferredHeight: (!systemTrayState.activeApplet && popup.currentTab === 0) ? -1 : 0
-            Layout.topMargin: CachyTheme.spacingSmall
+            Layout.topMargin: PccTheme.spacingSmall
             visible: !systemTrayState.activeApplet && popup.currentTab === 0
             enabled: !systemTrayState.activeApplet && popup.currentTab === 0
 
@@ -432,7 +432,7 @@ Item {
             Layout.fillWidth: true
             Layout.fillHeight: !systemTrayState.activeApplet && popup.currentTab === 1
             Layout.preferredHeight: (!systemTrayState.activeApplet && popup.currentTab === 1) ? -1 : 0
-            Layout.topMargin: CachyTheme.spacingSmall
+            Layout.topMargin: PccTheme.spacingSmall
             visible: !systemTrayState.activeApplet && popup.currentTab === 1
             enabled: !systemTrayState.activeApplet && popup.currentTab === 1
 

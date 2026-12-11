@@ -8,7 +8,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.plasmoid
 
 Item {
@@ -17,7 +17,7 @@ Item {
     readonly property var backend: Plasmoid.backend
 
     implicitWidth: Kirigami.Units.gridUnit * 15
-    implicitHeight: layout.implicitHeight + CachyTheme.spacingLarge * 2
+    implicitHeight: layout.implicitHeight + PccTheme.spacingLarge * 2
 
     CardBackground {
         anchors.fill: parent
@@ -26,8 +26,8 @@ Item {
     ColumnLayout {
         id: layout
         anchors.fill: parent
-        anchors.margins: CachyTheme.marginCard
-        spacing: CachyTheme.spacingSmall
+        anchors.margins: PccTheme.marginCard
+        spacing: PccTheme.spacingSmall
 
         // Wi-Fi
         ConnectivityRow {
@@ -49,7 +49,7 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             height: 1
-            color: CachyPalette.dividerColor
+            color: PccPalette.dividerColor
         }
 
         // Bluetooth
@@ -72,7 +72,7 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             height: 1
-            color: CachyPalette.dividerColor
+            color: PccPalette.dividerColor
         }
 
         // KDE Connect

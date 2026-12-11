@@ -8,7 +8,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.plasmoid
 
 Item {
@@ -54,13 +54,13 @@ Item {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: CachyTheme.marginCard
-        spacing: CachyTheme.spacingSmall
+        anchors.margins: PccTheme.marginCard
+        spacing: PccTheme.spacingSmall
 
         // Header row: Título "Pantalla" + Porcentaje + Botón ajustes de pantalla
         RowLayout {
             Layout.fillWidth: true
-            spacing: CachyTheme.spacingSmall
+            spacing: PccTheme.spacingSmall
 
             Text {
                 Layout.fillWidth: true
@@ -68,17 +68,17 @@ Item {
                 text: i18n("Pantalla")
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
-                color: CachyPalette.text
+                color: PccPalette.text
                 elide: Text.ElideRight
             }
 
             Text {
                 text: Math.round(root.brightnessRatio * 100) + "%"
                 font.pixelSize: 11
-                color: CachyPalette.textSecondary
+                color: PccPalette.textSecondary
             }
 
-            CachyToolbarButton {
+            PccToolbarButton {
                 id: displayBtn
                 iconName: "preferences-desktop-display-randr"
                 tooltipText: i18n("Ajustes de pantalla")
@@ -92,7 +92,7 @@ Item {
         }
 
         // Slider row: Thick Liquid Glass capsule slider (macOS Golden Gate)
-        CachyCapsuleSlider {
+        PccCapsuleSlider {
             id: slider
             Layout.fillWidth: true
             Layout.preferredHeight: 32

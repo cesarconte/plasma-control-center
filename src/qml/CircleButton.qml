@@ -7,7 +7,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.components as PlasmaComponents3
 
 Item {
@@ -18,7 +18,7 @@ Item {
     property string iconName: ""
     property string toolTipText: ""
     property bool active: false
-    property color activeColor: CachyTheme.accentColor
+    property color activeColor: PccTheme.accentColor
     property real diameter: Math.round(Kirigami.Units.gridUnit * 2.8)
 
     signal clicked()
@@ -35,21 +35,21 @@ Item {
         radius: width / 2
         color: {
             if (mouseArea.pressed) {
-                return root.active ? Qt.darker(root.activeColor, 1.25) : Qt.darker(CachyPalette.cardBackground, 1.25);
+                return root.active ? Qt.darker(root.activeColor, 1.25) : Qt.darker(PccPalette.cardBackground, 1.25);
             }
             if (mouseArea.containsMouse) {
-                return root.active ? Qt.lighter(root.activeColor, 1.15) : Qt.lighter(CachyPalette.cardBackground, 1.15);
+                return root.active ? Qt.lighter(root.activeColor, 1.15) : Qt.lighter(PccPalette.cardBackground, 1.15);
             }
-            return root.active ? root.activeColor : CachyPalette.cardBackground;
+            return root.active ? root.activeColor : PccPalette.cardBackground;
         }
 
         border.width: 1
         border.color: mouseArea.containsMouse
-            ? Qt.alpha(CachyTheme.accentColor, 0.70)
-            : CachyPalette.specularBorder
+            ? Qt.alpha(PccTheme.accentColor, 0.70)
+            : PccPalette.specularBorder
 
         Behavior on color {
-            ColorAnimation { duration: CachyTheme.animFast }
+            ColorAnimation { duration: PccTheme.animFast }
         }
 
         Kirigami.Icon {
@@ -58,7 +58,7 @@ Item {
             implicitHeight: implicitWidth
             source: root.iconName
             isMask: true
-            color: root.active ? "#FFFFFF" : CachyPalette.text
+            color: root.active ? "#FFFFFF" : PccPalette.text
         }
     }
 

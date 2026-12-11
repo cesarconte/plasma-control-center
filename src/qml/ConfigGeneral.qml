@@ -18,7 +18,7 @@ import QtQuick.Layouts
 
 import org.kde.kcmutils as KCMUtils
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.kitemmodels as KItemModels
 import org.kde.kquickcontrols as KQC
 import org.kde.plasma.core as PlasmaCore
@@ -239,7 +239,7 @@ KCMUtils.ScrollViewKCM {
     }
 
     header: ColumnLayout {
-        spacing: CachyTheme.spacingSmall
+        spacing: PccTheme.spacingSmall
 
         Kirigami.InlineMessage {
             id: disablingSniMessage
@@ -284,7 +284,7 @@ KCMUtils.ScrollViewKCM {
 
             readonly property int maxComboboxWidth: Math.max(sizeChooser.implicitWidth, spacingChooser.implicitWidth, layoutChooser.implicitWidth)
 
-            CachyComboBox {
+            PccComboBox {
                 id: sizeChooser
 
                 readonly property string scaleString: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
@@ -312,7 +312,7 @@ KCMUtils.ScrollViewKCM {
                 }
             }
 
-            CachyComboBox {
+            PccComboBox {
                 id: spacingChooser
 
                 Kirigami.FormData.label: i18nc("@label:listbox The spacing between system tray icons in the Panel", "Spacing:")
@@ -344,7 +344,7 @@ KCMUtils.ScrollViewKCM {
                 }
             }
 
-            CachyComboBox {
+            PccComboBox {
                 id: layoutChooser
 
                 Kirigami.FormData.label: i18nc("@label:listbox Which direction system tray icons in the Panel emerge from the expander arrow", "Direction:")
@@ -418,7 +418,7 @@ KCMUtils.ScrollViewKCM {
                     onToggled: iconsPage.cfg_showAllItems = checked
                     checked: iconsPage.cfg_showAllItems
                     displayComponent: QQC2.CheckBox {
-                        horizontalPadding: CachyTheme.spacingLarge
+                        horizontalPadding: PccTheme.spacingLarge
                         text: showAllCheckBox.text
                         checked: showAllCheckBox.checked
                         onToggled: showAllCheckBox.toggle()
@@ -488,7 +488,7 @@ KCMUtils.ScrollViewKCM {
 
             RowLayout {
                 width: parent.width
-                spacing: CachyTheme.spacingSmall
+                spacing: PccTheme.spacingSmall
 
                 Kirigami.Icon {
                     implicitWidth: itemsList.iconSize
@@ -511,7 +511,7 @@ KCMUtils.ScrollViewKCM {
                     }
                 }
 
-                CachyComboBox {
+                PccComboBox {
                     id: visibilityComboBox
 
                     readonly property string currentVisibility: iconsPage.changedVisibility.has(listItem.itemId) ? iconsPage.changedVisibility.get(listItem.itemId).replace("-sni", "") : originalVisibility
@@ -571,7 +571,7 @@ KCMUtils.ScrollViewKCM {
                     }
                 }
 
-                CachyComboBox {
+                PccComboBox {
                     id: tileSizeComboBox
 
                     enabled: listItem.itemId && visibilityComboBox.currentValue !== "disabled"

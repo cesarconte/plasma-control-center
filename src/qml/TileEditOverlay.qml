@@ -7,7 +7,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 
 Item {
     id: editOverlay
@@ -29,14 +29,14 @@ Item {
         height: editOverlay.isSmall ? width : parent.height
         radius: editOverlay.isSmall ? width / 2 : 16
 
-        color: editMouse.containsMouse ? Qt.alpha(CachyTheme.accentColor, 0.16) : "transparent"
+        color: editMouse.containsMouse ? Qt.alpha(PccTheme.accentColor, 0.16) : "transparent"
         border.width: 1.5
         border.color: editMouse.containsMouse
-            ? CachyTheme.accentColor
-            : Qt.alpha(CachyTheme.accentColor, 0.45)
+            ? PccTheme.accentColor
+            : Qt.alpha(PccTheme.accentColor, 0.45)
 
         Behavior on color {
-            ColorAnimation { duration: CachyTheme.animFast }
+            ColorAnimation { duration: PccTheme.animFast }
         }
     }
 
@@ -73,7 +73,7 @@ Item {
         onCanceled: boardLayout.endDrag()
     }
 
-    CachyToolbarButton {
+    PccToolbarButton {
         id: resizeButton
         z: 60
         anchors {
@@ -88,10 +88,10 @@ Item {
         onClicked: sizeMenu.popup(resizeButton, 0, resizeButton.height)
     }
 
-    CachyMenu {
+    PccMenu {
         id: sizeMenu
 
-        component SizeItem: CachyMenuItem {
+        component SizeItem: PccMenuItem {
             required property string sizeName
             checkable: true
             autoExclusive: true
@@ -107,16 +107,16 @@ Item {
         SizeItem { sizeName: "large"; text: i18n("Grande (2x2 celdas)") }
         SizeItem { sizeName: "wide"; text: i18n("Ancho (4 celdas)") }
 
-        CachyMenuSeparator {}
+        PccMenuSeparator {}
 
-        CachyMenuItem {
+        PccMenuItem {
             iconName: "go-previous"
             text: i18n("Mover antes")
             enabled: (boardLayout.board.order.indexOf(editOverlay.itemId)) > 0
             onTriggered: boardLayout.moveTileByOffset(editOverlay.itemId, -1)
         }
 
-        CachyMenuItem {
+        PccMenuItem {
             iconName: "go-next"
             text: i18n("Mover después")
             enabled: {
@@ -127,7 +127,7 @@ Item {
             onTriggered: boardLayout.moveTileByOffset(editOverlay.itemId, 1)
         }
 
-        CachyMenuItem {
+        PccMenuItem {
             iconName: "go-top"
             text: i18n("Mover al principio")
             enabled: (boardLayout.board.order.indexOf(editOverlay.itemId)) > 0

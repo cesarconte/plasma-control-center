@@ -8,7 +8,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import CachyOS.UI
+import org.cesar.pccui
 import org.kde.plasma.plasmoid
 
 Item {
@@ -40,8 +40,8 @@ Item {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: CachyTheme.marginCard
-        spacing: CachyTheme.spacingSmall
+        anchors.margins: PccTheme.marginCard
+        spacing: PccTheme.spacingSmall
 
         // Icono circular grande superior
         Rectangle {
@@ -49,13 +49,13 @@ Item {
             Layout.preferredHeight: Layout.preferredWidth
             radius: Layout.preferredWidth / 2
             color: root.isPerformance
-                ? CachyTheme.accentColor
-                : Qt.alpha(CachyPalette.text, 0.12)
+                ? PccTheme.accentColor
+                : Qt.alpha(PccPalette.text, 0.12)
             border.width: 1
-            border.color: root.isPerformance ? Qt.alpha(CachyTheme.accentColor, 0.8) : CachyPalette.specularBorder
+            border.color: root.isPerformance ? Qt.alpha(PccTheme.accentColor, 0.8) : PccPalette.specularBorder
 
             Behavior on color {
-                ColorAnimation { duration: CachyTheme.animFast }
+                ColorAnimation { duration: PccTheme.animFast }
             }
 
             Kirigami.Icon {
@@ -69,7 +69,7 @@ Item {
                     return "battery-full-symbolic";
                 }
                 isMask: true
-                color: root.isPerformance ? "#FFFFFF" : CachyPalette.text
+                color: root.isPerformance ? "#FFFFFF" : PccPalette.text
             }
         }
 
@@ -84,7 +84,7 @@ Item {
             text: i18n("Energía")
             font.pixelSize: 13
             font.weight: Font.DemiBold
-            color: CachyPalette.text
+            color: PccPalette.text
             elide: Text.ElideRight
         }
 
@@ -98,7 +98,7 @@ Item {
                 return i18n("Equilibrado");
             }
             font.pixelSize: 11
-            color: CachyPalette.textSecondary
+            color: PccPalette.textSecondary
             elide: Text.ElideRight
         }
     }

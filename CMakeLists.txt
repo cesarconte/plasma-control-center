@@ -33,6 +33,9 @@ plasma_install_package(applets/airplanemode org.cesar.plasmacontrolcenter.airpla
 plasma_install_package(applets/screenshot org.cesar.plasmacontrolcenter.screenshot plasmoids applet)
 plasma_install_package(applets/systemsettings org.cesar.plasmacontrolcenter.systemsettings plasmoids applet)
 
+# Own QML UI module (Plasma-native replacement for the former CachyOS.UI)
+install(DIRECTORY ui-module/org DESTINATION ${KDE_INSTALL_QMLDIR})
+
 ki18n_install(po)
 
 install(FILES src/qml/controlcenter-symbolic.svg
